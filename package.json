@@ -1,0 +1,23 @@
+{
+  "name": "octopus-live-worker1",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Octopus Live relay on Cloudflare Workers: calls the Octopus API once a minute and shares live electricity + gas with all your devices.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "cloudflare": {
+    "bindings": {
+      "POLL_SECONDS": {
+        "description": "Seconds between Octopus requests. 60 keeps you safely under Octopus's rate limit."
+      },
+      "TZ": {
+        "description": "Time zone used for 'today'."
+      }
+    }
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
